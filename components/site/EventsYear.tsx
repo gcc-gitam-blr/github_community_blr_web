@@ -13,12 +13,13 @@ import { Upcoming } from "./Upcoming";
 type Ev = (typeof CLUB.events)[number];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const EPOCH_MONTH = CLUB.events.find((e) => e.href)?.date.slice(0, 7); // "2026-12"
+const epoch = CLUB.events.find((e) => e.href === "/epoch");
+const EPOCH_MONTH = epoch?.date.slice(0, 7);
 const fmt = (e: Ev) => e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export function EventsYear() {
   const events = useMemo(() => [...CLUB.events].sort((a, b) => a.date.localeCompare(b.date)), []);
-  const byDay = useMemo(() => new Map(events.map((e) => [e.date, e])), [events]);
+  const byDay = useMemo(() => new Map(events.filter((e) => !e.dateLabel).map((e) => [e.date, e])), [events]);
 
   // weeks of the academic year (Aug → Jul), Sunday-first like GitHub
   const { weeks, monthCols } = useMemo(() => {
@@ -40,8 +41,8 @@ export function EventsYear() {
   // until someone picks a day, show what's next (or the last event once the year is over)
   const sel = picked ?? (today ? events.find((e) => e.date >= today) ?? events[events.length - 1] : events[0]);
 
-  const eventFor = (day: string) => byDay.get(day) ?? (EPOCH_MONTH && day.startsWith(EPOCH_MONTH) ? events.find((e) => e.href) : undefined);
-  const daysUntil = today ? Math.round((new Date(sel.date + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / 864e5) : null;
+  const eventFor = (day: string) => byDay.get(day) ?? (day.slice(0, 7) === EPOCH_MONTH ? epoch : undefined);
+  const daysUntil = today && !sel.dateLabel ? Math.round((new Date(sel.date + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / 864e5) : null;
   const inYear = (d: Date) => d >= new Date(2026, 7, 1) && d <= new Date(2027, 6, 31);
 
   return (
@@ -63,9 +64,9 @@ export function EventsYear() {
                 <div key={wi} className="grid grid-rows-7 gap-[3px]">
                   {w.map((d) => {
                     const key = iso(d); const e = inYear(d) ? eventFor(key) : undefined;
-                    const exact = byDay.has(key); const epoch = !!e?.href;
-                    const isSel = e && e === sel && (exact || epoch);
-                    const cls = !inYear(d) ? "bg-transparent" : exact && !epoch ? "bg-[#2ea043]" : epoch ? (exact ? "bg-[#e0a100]" : "bg-[#ffd966]") : "bg-[#ebeef0]";
+                    const exact = byDay.has(key); const isEpoch = !!e?.href;
+                    const isSel = e && e === sel && (exact || isEpoch);
+                    const cls = !inYear(d) ? "bg-transparent" : exact && !isEpoch ? "bg-[#2ea043]" : isEpoch ? (exact ? "bg-[#e0a100]" : "bg-[#ffd966]") : "bg-[#ebeef0]";
                     return (
                       <span key={key} onClick={() => e && setSel(e)}
                         title={e ? `${e.title} · ${fmt(e)}` : d.toDateString()}
@@ -111,7 +112,7 @@ export function EventsYear() {
             return (
               <li key={e.date}>
                 <button type="button" onClick={() => setSel(e)} className={`grid w-full grid-cols-[92px_1fr] items-baseline gap-3 rounded-xl px-3 py-3 text-left transition ${on ? "bg-soft" : "hover:bg-soft/60"}`}>
-                  <span className="font-mono text-[12.5px] text-ink-3">{e.dateLabel ? e.dateLabel.replace(" 2026", "") : new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
+                  <span className="font-mono text-[12.5px] text-ink-3">{e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
                   <span className={`text-[15.5px] leading-snug ${on ? "font-semibold" : ""} ${past ? "text-ink-3" : ""}`}>{e.title}{e.href && <span className="ml-2 rounded-full bg-[#ffd966] px-2 py-0.5 font-mono text-[11px] font-bold">flagship</span>}</span>
                 </button>
               </li>

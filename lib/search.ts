@@ -17,7 +17,7 @@ const PAGES: Entry[] = [
   { kind: "Page", title: "Get involved", hint: "Volunteer, speak, sponsor, apply to the core team", href: "/get-involved", keywords: "contact message apply speaker sponsor team" },
   { kind: "Page", title: "Updates", hint: "Club news and what GitHub shipped lately", href: "/updates", keywords: "news blog changelog rss" },
   ...(MEMORIES_LINKED ? [{ kind: "Page" as const, title: "Memories", hint: "The club's story, one year at a time", href: "/memories", keywords: "history photos years past album story" }] : []),
-  { kind: "Page", title: "Epoch", hint: "The December fest and its coin economy", href: "/epoch", keywords: "fest coins booths ticket wallet" },
+  { kind: "Page", title: "Epoch", hint: "Our technical fest and its coin economy", href: "/epoch", keywords: "fest coins booths ticket wallet" },
   { kind: "Page", title: "Privacy", hint: "What we store and why", href: "/privacy", keywords: "data cookies" },
 ];
 const SECTIONS: Entry[] = [

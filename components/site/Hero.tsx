@@ -32,7 +32,7 @@ export function Hero() {
             <div className="hero-rise" style={{ "--d": "0.05s" } as React.CSSProperties}>
               <h1 className="text-[clamp(44px,6.4vw,94px)] leading-[0.94]">Code.<br />Collaborate.<br />Contribute<span aria-hidden className="ml-[.1em] animate-blink tracking-[-0.08em]">&gt;_</span></h1>
             </div>
-            <p className="hero-fade mt-8 max-w-[46ch] text-[clamp(18px,1.6vw,20px)] text-ink-2" style={{ "--d": "0.15s" } as React.CSSProperties}>Students learning Git and GitHub together: hands-on workshops, real open-source contributions, and Epoch, our fest in December. No experience needed, and every session starts from zero.</p>
+            <p className="hero-fade mt-8 max-w-[46ch] text-[clamp(18px,1.6vw,20px)] text-ink-2" style={{ "--d": "0.15s" } as React.CSSProperties}>Students learning Git and GitHub together through hands-on workshops, real open-source contributions, and Epoch, our flagship technical fest. No experience needed, and every session starts from zero.</p>
             {/* joining is right here: a name and an email, nothing to scroll for */}
             <div className="hero-fade mt-9 max-w-[640px]" style={{ "--d": "0.25s" } as React.CSSProperties}><HeroJoin /></div>
             <div className="hero-fade mt-5 border-t border-line pt-5" style={{ "--d": "0.3s" } as React.CSSProperties}><HeroNext /></div>
@@ -46,7 +46,7 @@ export function Hero() {
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-10 gap-y-5 px-5 py-6 md:px-[clamp(20px,5vw,72px)]">
           <div className="flex items-center gap-4">
             <EpochCoin size={64} />
-            <div><p className="font-display text-[32px] font-black lowercase leading-none tracking-[-0.05em]">{EPOCH.name}_{EPOCH.edition}</p><p className="mt-1 font-mono text-[12px] text-[#a9b3ad]">{EPOCH.month} · GITAM Bengaluru</p></div>
+            <div><p className="font-display text-[32px] font-black lowercase leading-none tracking-[-0.05em]">{EPOCH.name}_{EPOCH.edition}</p><p className="mt-1 font-mono text-[12px] text-[#a9b3ad]">{EPOCH.dates}</p></div>
           </div>
           <ul className="flex flex-1 flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-[#d0d8d3]">
             <li><b className="text-gold">{STARTER_COINS}</b> starter coins</li>

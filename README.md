@@ -181,7 +181,7 @@ Things that are **empty until you fill them in** (the site hides them rather tha
 
 > **Updating an existing database:** after pulling new Epoch features, run `supabase/schema.sql` again (`npm run connect`, or paste it into the SQL editor). It only adds what's missing, so it is safe to re-run; the organiser tools below need it.
 
-**Epoch mode:** the *EPOCH* item in the nav and the black-disc page transition are always there; the live dot and countdown follow `opensAt`/`closesAt`. Force it with `NEXT_PUBLIC_EPOCH_MODE=live|off`.
+**Epoch mode:** the *EPOCH* item in the nav and the black-disc page transition are always there. Set `startsAt` once the dates are confirmed to enable the countdown. The live banner uses the `opensAt`/`closesAt` window once `startsAt` is set. Override it with `NEXT_PUBLIC_EPOCH_MODE=live|off`.
 
 ### How coins flow (from the original Epoch plan)
 

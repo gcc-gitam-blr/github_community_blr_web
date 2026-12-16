@@ -24,7 +24,7 @@ export function EpochNudge({ hidden }: { hidden: boolean }) {
         <EpochLink className="flex items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2">
           <span onClickCapture={remember} className="flex items-center gap-2">
             <EpochCoin size={22} detail={false} />
-            <span><b className="font-semibold text-gold">New</b> · Epoch, our December fest</span>
+            <span>Epoch, our technical fest</span>
             <span className="font-semibold">Explore →</span>
           </span>
         </EpochLink>

@@ -25,13 +25,14 @@
       }
     },
     {
-      "title": "GitHub: Open source Unlocked",
+      "title": "GitHub: Open Source Unlocked",
       "slug": "git-merge-26",
-      "date": "2026-12-02",
+      "date": "2026-12-21",
       "type": "Open Source",
-      "text": "A GitHub and open-source event: learn Git, explore open source, make beginner-friendly contributions.",
+      "text": "Open Source Unlocked has been rescheduled to 21 December. Learn Git, explore open source, and make beginner-friendly contributions.",
       "where": "GITAM Bengaluru",
       "luma": "https://luma.com/iztx970g",
+      "lumaPending": true,
       "proposalId": 0,
       "shape": "square",
       "color": "purple",
@@ -41,14 +42,31 @@
       }
     },
     {
+      "title": "Build & Deploy with GitHub",
+      "slug": "build-and-deploy-with-github",
+      "date": "2027-01-18",
+      "type": "Workshop",
+      "text": "Build a website, app or student project and publish it using GitHub and related tools.",
+      "where": "GITAM Bengaluru",
+      "luma": "https://luma.com/d74xiz76",
+      "lumaPending": true,
+      "shape": "ring",
+      "color": "blue",
+      "recap": {
+        "numbers": [],
+        "materials": []
+      }
+    },
+    {
       "title": "EPOCH - GitHub Technical Month",
       "slug": "epoch-github-technical-month",
-      "date": "2026-12-21",
-      "dateLabel": "December 2026",
+      "date": "2027-02-01",
+      "dateLabel": "February 2027 · dates TBA",
       "type": "Flagship",
-      "text": "The club's major technical event: challenges, project development, presentations, a project showcase, and the Epoch Coins economy.",
+      "text": "Epoch has been postponed to February 2027. We'll share the exact dates once they're confirmed. The two-day fest features workshops, coding competitions, a project showcase, and booths that run on Epoch Coins.",
       "where": "GITAM Bengaluru",
       "luma": "https://luma.com/nxg57cad",
+      "lumaPending": true,
       "href": "/epoch",
       "shape": "triangle",
       "color": "mint",
@@ -58,28 +76,14 @@
       }
     },
     {
-      "title": "Build & Deploy with GitHub",
-      "slug": "build-and-deploy-with-github",
-      "date": "2027-01-04",
-      "type": "Workshop",
-      "text": "Build a website, app or student project and publish it using GitHub and related tools.",
-      "where": "GITAM Bengaluru",
-      "luma": "https://luma.com/d74xiz76",
-      "shape": "ring",
-      "color": "blue",
-      "recap": {
-        "numbers": [],
-        "materials": []
-      }
-    },
-    {
       "title": "GitHub Profile Makeover",
       "slug": "github-profile-makeover",
-      "date": "2027-02-08",
+      "date": "2027-03-08",
       "type": "Workshop",
       "text": "Level up your profile, READMEs, repositories and project presentation for academic and professional use.",
       "where": "GITAM Bengaluru",
       "luma": "https://luma.com/6y0tnxzm",
+      "lumaPending": true,
       "shape": "diamond",
       "color": "purple",
       "recap": {
@@ -90,11 +94,12 @@
     {
       "title": "GitHub for Careers & Technical Challenge",
       "slug": "github-for-careers-and-technical-challenge",
-      "date": "2027-03-15",
+      "date": "2027-04-12",
       "type": "Career",
       "text": "How GitHub helps with internships, placements and portfolios, followed by a technical challenge.",
       "where": "GITAM Bengaluru",
       "luma": "https://luma.com/a1bfax1o",
+      "lumaPending": true,
       "shape": "square",
       "color": "mint",
       "recap": {

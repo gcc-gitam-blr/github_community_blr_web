@@ -1,3 +1,11 @@
 {
-  "announcements": []
+  "announcements": [
+    {
+      "id": "epoch-february-2027",
+      "text": "Epoch moves to February. See the updated event schedule.",
+      "href": "/updates/epoch-postponed-to-february",
+      "from": "2026-12-16",
+      "until": "2027-02-28"
+    }
+  ]
 }

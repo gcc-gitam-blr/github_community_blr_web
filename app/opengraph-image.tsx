@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { EPOCH, STARTER_COINS } from "@/lib/epoch/config";
 
 /* The preview card shown when the site link is shared (WhatsApp, LinkedIn, Discord…). */
 export const alt = "GitHub Community Club · GITAM Bengaluru. Code. Collaborate. Contribute.";
@@ -19,8 +20,8 @@ export default function OG() {
             <span>Code.</span><span>Collaborate.</span><span>Contribute&gt;_</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>
-            <span style={{ background: "#0b0b0f", color: "#ffc933", padding: "8px 18px", borderRadius: 40, fontWeight: 700 }}>epoch_26</span>
-            <span style={{ color: "#3a3d44" }}>December 2026 · 398 Epoch Coins for everyone</span>
+            <span style={{ background: "#0b0b0f", color: "#ffc933", padding: "8px 18px", borderRadius: 40, fontWeight: 700 }}>{EPOCH.name}_{EPOCH.edition}</span>
+            <span style={{ color: "#3a3d44" }}>{EPOCH.month} · {STARTER_COINS} Epoch Coins for everyone</span>
           </div>
         </div>
         {/* the git graph */}

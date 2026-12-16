@@ -91,7 +91,7 @@ button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 <canvas id="scene" aria-label="3D walkthrough of GITAM Bengaluru decorated for Epoch"></canvas>
 <div id="loading">laying out the campus…</div>
-<div id="hud" class="panel"><b>Epoch, on the day</b><span>GITAM Bengaluru · December 2026</span></div>
+<div id="hud" class="panel"><b>Epoch, on the day</b><span>GITAM Bengaluru · February 2027 · dates TBA</span></div>
 <div id="modes" class="panel" role="group" aria-label="Time of day">
   <button id="mDay" aria-pressed="true">Daytime</button>
   <button id="mEve" aria-pressed="false">18:00 closing</button>
@@ -165,7 +165,7 @@ const RECHARGE = [
 const STOPS = [
   { key: "overview", short: "Overview", zone: "from above the field", pos: [118, 100], fly: 85, look: [-20, 0, -20],
     title: "Epoch across the campus",
-    when: ["December 2026 · two days"],
+    when: ["February 2027 · two days · exact dates to be announced"],
     lede: "Shivaji Bhavan on the left, Visvesvaraya on the right, the café roof between them and the field in front. The gate and the hostels are off to the right.",
     dress: ["Green line: the walk in from the IN gate along the bushy strip, down the road between the café and Visvesvaraya, through the gap and onto the track to the stage.",
             "Purple: the stalls along the road in front of Shivaji, with the track behind them. Mint: the making corner between the two blocks.",
@@ -274,7 +274,7 @@ const STOPS = [
   { key: "closing", short: "Closing night", zone: "Day 2 · 18:00", pos: [42, 64], look: [42, 4.5, 95], evening: true,
     title: "Closing night",
     when: ["Day 2 · 18:00–19:00"],
-    lede: "Sunset in Bengaluru in December is around 17:55. The infield lights up under the strings, the walkway glows along the field, and winners walk the commit line to the stage.",
+    lede: "At sunset, the infield lights up under the strings, the walkway glows along the field, and winners walk the commit line to the stage.",
     dress: ["Warm fairy lights on every pennant string, the café roof and the tent edges.",
             "Uplights on the white pilasters of both buildings, facing the field: cheap and dramatic.",
             "The LED wall shows the total coins spent over the two days."],
@@ -740,7 +740,7 @@ STRIPS.forEach(([a, b]) => {
   for (let x = a + 2; x <= b - 2; x += 3.2) bushPts.push([x, SC - 2.2, 1.05], [x + 1.6, SC + 2.2, 1.05]);
   for (let x = a + 4; x <= b - 2; x += 12) bushPts.push([x, SC, 1.4]);
 });
-const bannerSet = [["epoch/", "EPOCH", "dec 2026", C.gold], ["coins/", "398", "per ticket", C.mint], ["every", "COMMIT", "counts", C.purple], ["play · make", "LEARN", "win", C.blue]]
+const bannerSet = [["epoch/", "EPOCH", "feb 2027", C.gold], ["coins/", "398", "per ticket", C.mint], ["every", "COMMIT", "counts", C.purple], ["play · make", "LEARN", "win", C.blue]]
   .map(([top, big, sub, colr]) => ctex(256, 740, (g, w, h) => { g.fillStyle = HEX(colr); g.fillRect(0, 0, w, h); g.fillStyle = "#0b0b0f"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `600 30px ${MONO}`; g.fillText(top, w / 2, 70); fit(g, big, w - 40, 110, 800); g.fillText(big, w / 2, h / 2); g.font = `600 30px ${MONO}`; g.fillText(sub, w / 2, h - 120); g.beginPath(); g.arc(w / 2, h - 50, 14, 0, 7); g.fill(); g.fillRect(w / 2 - 3, h - 50, 6, 50); }));
 let bi = 0;
 for (const [sa, sb] of STRIPS) for (let x = sb - 2; x >= sa + 1; x -= 12.5) {
