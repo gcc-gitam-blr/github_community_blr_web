@@ -77,7 +77,7 @@ export function MobileMenu({ href, current, live }: { href: (h: string) => strin
                     <span className="commit-node is-coin" aria-hidden><EpochCoin size={16} detail={false} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-[21px] font-bold leading-tight">Epoch{live && <span className="ml-2 align-middle font-mono text-[11px] font-semibold tracking-wide text-[#1a7f37]">LIVE</span>}</span>
-                      <span className="mt-0.5 block text-[14px] leading-snug text-ink-3">The December fest and its coin economy</span>
+                      <span className="mt-0.5 block text-[14px] leading-snug text-ink-3">Our technical fest and its coin economy</span>
                     </span>
                     <span aria-hidden className="text-ink-3">→</span>
                   </EpochLink>

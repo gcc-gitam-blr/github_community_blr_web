@@ -24,4 +24,4 @@ Never used Git? Good: this one is for you. We start from zero:
 
 With your college email you can apply for the [GitHub Student Developer Pack](https://education.github.com/pack): free Copilot, domains, cloud credits and more.
 
-**[RSVP on Luma →](https://luma.com/exkd0eax)** · Can't make it? Two weeks later there's [GIT Merge 26](/events/git-merge-26).
+**[View GitHub 101 on Luma →](https://luma.com/exkd0eax)** · See the [Open Source Unlocked event page](/events/git-merge-26) for its revised date.

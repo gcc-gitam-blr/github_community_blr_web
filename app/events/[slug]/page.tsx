@@ -36,7 +36,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const url = `${SITE_URL}/events/${eventSlug(e)}`;
 
   // schema.org Event — lets search engines show the date and place.
-  // e.dateLabel means the page itself only commits to month precision (e.g. "December 2026 · dates to be
+  // e.dateLabel means the page itself only commits to month precision (e.g. "February 2027 · dates to be
   // announced"), so the machine-readable date must match that, not assert the day from e.date as fact.
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.text,
@@ -81,7 +81,8 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             <div className="p-6 sm:p-8">
               <h2 className="text-[20px]">Release notes</h2>
               <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">{e.text}</p>
-              {(e.luma || CLUB.lumaCalendar) && (
+              {e.lumaPending && !e.href && <Upcoming date={e.date}><p className="mt-4 text-[15px] text-ink-2">We&apos;ll share registration details here once the Luma listing is updated.</p></Upcoming>}
+              {!e.lumaPending && (e.luma || CLUB.lumaCalendar) && (
                 <Upcoming date={e.date}><a href={e.luma || CLUB.lumaCalendar} target="_blank" rel="noopener" className="press mr-3 mt-6 inline-flex items-center gap-2 rounded-md bg-[#1a7f37] px-5 py-3 font-display font-bold text-white">{e.luma ? "RSVP on Luma" : "See it on Luma"} ↗</a></Upcoming>
               )}
               {e.href && (

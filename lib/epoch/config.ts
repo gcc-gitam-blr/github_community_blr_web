@@ -56,7 +56,7 @@ export function daysToEpoch(now = new Date()): number | null {
 export function epochIsLive(now = new Date()): boolean {
   const mode = process.env.NEXT_PUBLIC_EPOCH_MODE;
   if (mode === "live") return true;
-  if (mode === "off") return false;
+  if (mode === "off" || !EPOCH.startsAt) return false;
   return now >= new Date(EPOCH.opensAt) && now <= new Date(EPOCH.closesAt);
 }
 

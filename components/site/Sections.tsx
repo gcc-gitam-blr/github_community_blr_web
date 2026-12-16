@@ -89,14 +89,15 @@ function LatestUpdates() {
 }
 
 export function Events() {
+  const epoch = CLUB.events.find((event) => event.href === "/epoch");
   return (
     <section id="events" className={pad}>
       <div className={wrap}>
-        <Head tag="// events · 2026-27" title={<>The year, as a<br />contribution graph.</>}>Every event is a green square. December is gold: that&apos;s Epoch. Pick a day to see what&apos;s on.</Head>
+        <Head tag="// events · 2026-27" title={<>The year, as a<br />contribution graph.</>}>Green squares mark event days. Gold marks Epoch&apos;s month. Pick a square to see what&apos;s on.</Head>
         <EventsYear />
         <LatestUpdates />
-        {CLUB.lumaCalendar && <a href={CLUB.lumaCalendar} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 font-semibold text-link hover:underline">See every event and RSVP on Luma ↗</a>}
-        {CLUB.lumaEpochCalendar && <a href={CLUB.lumaEpochCalendar} target="_blank" rel="noopener" className="ml-6 mt-6 inline-flex items-center gap-2 font-semibold text-link hover:underline">Epoch on Luma ↗</a>}
+        {CLUB.lumaCalendar && <a href={CLUB.lumaCalendar} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 font-semibold text-link hover:underline">Follow the club on Luma ↗</a>}
+        {CLUB.lumaEpochCalendar && !epoch?.lumaPending && <a href={CLUB.lumaEpochCalendar} target="_blank" rel="noopener" className="ml-6 mt-6 inline-flex items-center gap-2 font-semibold text-link hover:underline">Epoch on Luma ↗</a>}
       </div>
     </section>
   );

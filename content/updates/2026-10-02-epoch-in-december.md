@@ -1,10 +1,12 @@
 ---
-title: Epoch is coming in December
+title: Meet Epoch, our flagship technical fest
 date: 2026-10-02
 order: 2
 tag: Epoch
 summary: Our flagship fest runs on its own currency. Everyone gets 398 Epoch Coins at check-in to spend across 21 booths.
 ---
+
+> **Schedule update:** Epoch has been [postponed to February 2027](/updates/epoch-postponed-to-february). Exact dates will be announced once confirmed.
 
 Epoch is the club's biggest event of the year: two days of challenges, workshops, a project showcase and **21 booths**, all running on **Epoch Coins** instead of cash.
 
@@ -17,7 +19,7 @@ Epoch is the club's biggest event of the year: two days of challenges, workshops
 
 ## What's not decided yet
 
-The exact dates in December and the ticket price, which may well be free. We'll post here and on Luma as soon as they're set, so [follow Epoch on Luma](https://luma.com/epoch-gitam-blr).
+We're still confirming the exact dates and the ticket price. [Sign up for Epoch date alerts](/epoch#dates) to get the dates by email when they're announced.
 
 Want to run a booth, help on the day or sponsor? [Get in touch](/get-involved).
 

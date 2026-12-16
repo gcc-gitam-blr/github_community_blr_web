@@ -15,7 +15,7 @@ Our aim for every member is simple: **a first merged pull request in their first
 ## 2. What we do
 
 - **Sessions and workshops** through the year, starting with a beginner session on making a first contribution.
-- **Epoch**, our flagship technical event in December.
+- **Epoch**, our annual flagship technical event.
 - **Club projects** that members build together in the club's GitHub organisation, `gcc-gitam-blr`.
 - **The website** at the club's domain, which is itself one of our projects and open to contributions.
 

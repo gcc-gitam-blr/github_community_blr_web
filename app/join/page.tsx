@@ -19,7 +19,7 @@ export default function Join() {
             <ul className="mt-8 space-y-3 text-[16px] text-ink-2">
               <li><b className="text-ink">Free</b>, and every session starts from zero.</li>
               <li><b className="text-ink">Real contributions</b>: your first pull request, with people who&apos;ve done it before.</li>
-              <li><b className="text-ink">Epoch</b> in December: the club&apos;s fest, with its own coins.</li>
+              <li><b className="text-ink">Epoch</b>, the club&apos;s two-day technical fest with its own coins.</li>
             </ul>
             <Sticker name="welcome" size={150} tilt={-5} className="mt-8 hidden lg:block" alt="" />
           </div>
