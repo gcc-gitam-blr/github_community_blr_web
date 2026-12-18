@@ -10,7 +10,10 @@ export const EVENTS = [...CLUB.events].sort((a, b) => a.date.localeCompare(b.dat
 export const findEvent = (slug: string) => EVENTS.find((e) => eventSlug(e) === slug);
 /** Every event is a release of the club, with a month-only tag while the date is pending. */
 export const eventTag = (e: ClubEvent) => "v" + (e.dateLabel ? e.date.slice(0, 7) : e.date).replace(/-/g, ".");
-export const eventDate = (e: ClubEvent) => e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export const eventDate = (e: ClubEvent, options: Intl.DateTimeFormatOptions = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) => {
+  const date = e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", options);
+  return e.tentative ? `${date} (tentative)` : date;
+};
 
 const esc = (s: string) => s.replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\n");
 const ymd = (iso: string) => iso.replace(/-/g, "");
@@ -26,8 +29,8 @@ export function icsFor(events: ClubEvent[], name: string, url?: string) {
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${ymd(e.date)}`,
     `DTEND;VALUE=DATE:${e.dateLabel ? monthEnd(e.date) : addDays(e.date, 1)}`,
-    ...(e.dateLabel ? ["STATUS:TENTATIVE", "TRANSP:TRANSPARENT"] : []),
-    `SUMMARY:${esc(e.title)}${e.dateLabel ? " (dates TBA)" : ""}`,
+    ...(e.dateLabel || e.tentative ? ["STATUS:TENTATIVE", "TRANSP:TRANSPARENT"] : []),
+    `SUMMARY:${esc(e.title)}${e.dateLabel ? " (dates TBA)" : e.tentative ? " (tentative)" : ""}`,
     `DESCRIPTION:${esc(e.text)}`,
     `LOCATION:${esc(e.where)}`,
     ...(url ? [`URL:${url}/events/${eventSlug(e)}`] : []),

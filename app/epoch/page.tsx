@@ -4,7 +4,7 @@ import { CLUB } from "@/lib/config";
 import { findEvent } from "@/lib/events";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Epoch", description: "Two days. One economy. Every commit counts. GITAM Bengaluru's flagship technical fest — workshops, booths, a coin economy and a leaderboard." };
+export const metadata: Metadata = { description: "Two days. One economy. Every commit counts. GITAM Bengaluru's flagship technical fest — workshops, booths, a coin economy and a leaderboard." };
 
 // the same event as /events/epoch-github-technical-month, but this is the page people actually search for ("Epoch GITAM Bengaluru")
 const e = findEvent("epoch-github-technical-month");

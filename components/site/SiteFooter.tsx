@@ -102,7 +102,7 @@ export function SiteFooter({ sticker = true, themes = true }: { sticker?: boolea
             </p>
             {themes && <ThemeChoices />}
             <ul className="flex flex-wrap items-center gap-1">
-              {[["Privacy", "/privacy"], ["Calendar", "/calendar.ics"], [`${EPOCH.name}_${EPOCH.edition}`, "/epoch"]].map(([l, h]) => (
+              {[["Privacy", "/privacy"], ["Calendar", "/calendar.ics"], [EPOCH.title, "/epoch"]].map(([l, h]) => (
                 <li key={h}><a href={h} {...(h.endsWith(".ics") ? { download: true } : {})} className="rounded-md px-2.5 py-1.5 transition-colors duration-150 hover:bg-[#f0f6fc10] hover:text-white">{l}</a></li>
               ))}
               {ORG && <li><a href={ORG} target="_blank" rel="noopener" aria-label="Club on GitHub" className="grid h-8 w-8 place-items-center rounded-md transition-colors duration-150 hover:bg-[#f0f6fc10] hover:text-white"><MarkGithubIcon size={16} /></a></li>}

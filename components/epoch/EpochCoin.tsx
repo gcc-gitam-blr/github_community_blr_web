@@ -1,9 +1,10 @@
 import { useId } from "react";
+import { EPOCH } from "@/lib/epoch/config";
 
 /* The Epoch coin, drawn properly.
    - reeded edge (the ticks), bevelled rim, domed face with a soft gloss
    - an embossed lowercase “e” whose crossbar is a commit line, ending in a commit node
-   - “EPOCH · 2026” engraved around the rim at larger sizes                              */
+   - the club and edition engraved around the rim at larger sizes                      */
 
 /** Markup only (no ids clash): used for the SVG component, the standalone asset and the 3D texture. */
 export function coinSVGMarkup(uid = "c", detail = true): string {
@@ -35,7 +36,7 @@ export function coinSVGMarkup(uid = "c", detail = true): string {
   ${detail ? `
   <g font-family="Inter, Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="3.2" fill="#8a5a00" fill-opacity=".85">
     <text><textPath href="#${uid}top" startOffset="50%" text-anchor="middle">EPOCH COIN</textPath></text>
-    <text><textPath href="#${uid}bot" startOffset="50%" text-anchor="middle">GITAM · 2026</textPath></text>
+    <text><textPath href="#${uid}bot" startOffset="50%" text-anchor="middle">GITAM · ${EPOCH.edition}</textPath></text>
   </g>` : ""}
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="${d}" transform="translate(1.2 1.8)" stroke="#fff2b3" stroke-opacity=".8" stroke-width="12"/>

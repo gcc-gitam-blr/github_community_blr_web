@@ -42,11 +42,11 @@ export function Hero() {
       </section>
 
       {/* Epoch is the flagship, so it gets a real band, not a pill */}
-      <section aria-label="Epoch" className="border-y-2 border-ink bg-ink text-white">
+      <section aria-label={EPOCH.title} className="border-y-2 border-ink bg-ink text-white">
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-10 gap-y-5 px-5 py-6 md:px-[clamp(20px,5vw,72px)]">
           <div className="flex items-center gap-4">
             <EpochCoin size={64} />
-            <div><p className="font-display text-[32px] font-black lowercase leading-none tracking-[-0.05em]">{EPOCH.name}_{EPOCH.edition}</p><p className="mt-1 font-mono text-[12px] text-[#a9b3ad]">{EPOCH.dates}</p></div>
+            <div><p className="font-display text-[32px] font-black leading-none tracking-[-0.05em]">{EPOCH.name}{" "}<span className="text-gold">{EPOCH.edition}</span></p><p className="mt-1 font-mono text-[12px] text-[#a9b3ad]">{EPOCH.dates}</p></div>
           </div>
           <ul className="flex flex-1 flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-[#d0d8d3]">
             <li><b className="text-gold">{STARTER_COINS}</b> starter coins</li>

@@ -20,7 +20,7 @@ export default function OG() {
             <span>Code.</span><span>Collaborate.</span><span>Contribute&gt;_</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>
-            <span style={{ background: "#0b0b0f", color: "#ffc933", padding: "8px 18px", borderRadius: 40, fontWeight: 700 }}>{EPOCH.name}_{EPOCH.edition}</span>
+            <span style={{ background: "#0b0b0f", color: "#ffc933", padding: "8px 18px", borderRadius: 40, fontWeight: 700 }}>{EPOCH.title}</span>
             <span style={{ color: "#3a3d44" }}>{EPOCH.month} · {STARTER_COINS} Epoch Coins for everyone</span>
           </div>
         </div>

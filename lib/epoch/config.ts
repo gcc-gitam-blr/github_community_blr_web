@@ -7,9 +7,13 @@ import schedule from "@/content/epoch/schedule.json";
    (edit them at /keystatic). Coins, booths and the shop stay here: the database seeds them too.
    Anything marked PLACEHOLDER is not in the original plan; confirm it.
    ============================================================ */
+const name = "Epoch";
+const edition = "5.0";
+
 export const EPOCH = {
-  name: "epoch",
-  edition: "26",
+  name,
+  edition,
+  title: `${name} ${edition}`,
   org: "GITAM University Bengaluru",
   tagline: settings.tagline,
   month: settings.month,

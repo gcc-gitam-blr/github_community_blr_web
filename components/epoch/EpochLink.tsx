@@ -24,8 +24,8 @@ export function EpochLink({ className = "", children, href = "/epoch" }: { class
       <a href={href} onClick={go} className={className}>{children}</a>
       {origin && createPortal(
         <div aria-hidden className="epoch-wipe fixed inset-0 z-[200] grid place-items-center bg-night" style={{ "--x": `${origin.x}px`, "--y": `${origin.y}px` } as React.CSSProperties}>
-          <span className="epoch-wipe__word font-display text-[clamp(56px,14vw,200px)] font-black lowercase tracking-[-0.07em] text-gold">
-            {EPOCH.name}<span className="text-white">_{EPOCH.edition}</span>
+          <span className="epoch-wipe__word font-display text-[clamp(48px,13vw,180px)] font-black tracking-[-0.07em] text-white">
+            {EPOCH.name}{" "}<span className="text-gold">{EPOCH.edition}</span>
           </span>
         </div>,
         document.body,

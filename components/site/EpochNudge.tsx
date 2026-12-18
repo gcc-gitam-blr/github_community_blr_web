@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { XIcon } from "@primer/octicons-react";
 import { EpochLink } from "@/components/epoch/EpochLink";
 import { EpochCoin } from "@/components/epoch/EpochCoin";
+import { EPOCH } from "@/lib/epoch/config";
 
 /* Phones only: Epoch lives inside the menu there, so a small pill under the header points to it — until the
    person has opened Epoch once (EpochNav records that) or closes the pill. It tucks away while scrolling down. */
@@ -24,7 +25,7 @@ export function EpochNudge({ hidden }: { hidden: boolean }) {
         <EpochLink className="flex items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2">
           <span onClickCapture={remember} className="flex items-center gap-2">
             <EpochCoin size={22} detail={false} />
-            <span>Epoch, our technical fest</span>
+            <span>{EPOCH.title}, our technical fest</span>
             <span className="font-semibold">Explore →</span>
           </span>
         </EpochLink>

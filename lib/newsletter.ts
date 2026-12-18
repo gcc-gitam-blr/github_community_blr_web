@@ -23,7 +23,7 @@ export function newsletterAgenda(today: string, site: string, events: readonly C
   const week = ahead.filter((e) => e.date < plus(today, 7));
   return {
     lead: week.length ? "This week" : "Next up",
-    items: (week.length ? week : ahead.slice(0, 1)).map((e) => ({ when: when(e.date), title: e.title, where: e.where || undefined, url: e.luma || `${site}/events/${eventSlug(e)}` })),
+    items: (week.length ? week : ahead.slice(0, 1)).map((e) => ({ when: `${when(e.date)}${e.tentative ? " (tentative)" : ""}`, title: e.title, where: e.where || undefined, url: e.luma || `${site}/events/${eventSlug(e)}` })),
   };
 }
 
