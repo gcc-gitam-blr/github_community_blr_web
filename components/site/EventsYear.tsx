@@ -4,7 +4,7 @@ import { todayISO, useClientValue } from "@/lib/useClientValue";
 import { CLUB, commitHash } from "@/lib/config";
 import Link from "next/link";
 import { EpochLink } from "@/components/epoch/EpochLink";
-import { eventSlug } from "@/lib/events";
+import { EVENTS, eventDate, eventSlug } from "@/lib/events";
 import { Sticker } from "@/components/ui/Sticker";
 import { Upcoming } from "./Upcoming";
 
@@ -15,10 +15,10 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const epoch = CLUB.events.find((e) => e.href === "/epoch");
 const EPOCH_MONTH = epoch?.date.slice(0, 7);
-const fmt = (e: Ev) => e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const fmt = (e: Ev) => eventDate(e, { day: "numeric", month: "short", year: "numeric" });
 
 export function EventsYear() {
-  const events = useMemo(() => [...CLUB.events].sort((a, b) => a.date.localeCompare(b.date)), []);
+  const events = EVENTS;
   const byDay = useMemo(() => new Map(events.filter((e) => !e.dateLabel).map((e) => [e.date, e])), [events]);
 
   // weeks of the academic year (Aug → Jul), Sunday-first like GitHub
@@ -42,7 +42,7 @@ export function EventsYear() {
   const sel = picked ?? (today ? events.find((e) => e.date >= today) ?? events[events.length - 1] : events[0]);
 
   const eventFor = (day: string) => byDay.get(day) ?? (day.slice(0, 7) === EPOCH_MONTH ? epoch : undefined);
-  const daysUntil = today && !sel.dateLabel ? Math.round((new Date(sel.date + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / 864e5) : null;
+  const daysUntil = today && !sel.dateLabel && !sel.tentative ? Math.round((new Date(sel.date + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / 864e5) : null;
   const inYear = (d: Date) => d >= new Date(2026, 7, 1) && d <= new Date(2027, 6, 31);
 
   return (
@@ -53,6 +53,7 @@ export function EventsYear() {
           <p className="text-[15px]"><b className="font-display text-[20px]">{events.length} events</b> <span className="text-ink-3">in the {CLUB.year} academic year</span></p>
           <p className="font-mono text-[12px] text-ink-3">{CLUB.university}</p>
         </div>
+        {events.some((event) => event.tentative) && <p className="mb-4 text-sm text-ink-3">We aim to confirm tentative dates at least one week in advance whenever possible.</p>}
         <div className="overflow-x-auto pb-2">
           <div className="w-max [--c:13px] xl:[--c:16px]">
             <div className="relative mb-1.5 ml-7 h-4 font-mono text-[11px] text-ink-3">
@@ -112,7 +113,7 @@ export function EventsYear() {
             return (
               <li key={e.date}>
                 <button type="button" onClick={() => setSel(e)} className={`grid w-full grid-cols-[92px_1fr] items-baseline gap-3 rounded-xl px-3 py-3 text-left transition ${on ? "bg-soft" : "hover:bg-soft/60"}`}>
-                  <span className="font-mono text-[12.5px] text-ink-3">{e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
+                  <span className="font-mono text-[12.5px] text-ink-3">{eventDate(e, { day: "numeric", month: "short" })}</span>
                   <span className={`text-[15.5px] leading-snug ${on ? "font-semibold" : ""} ${past ? "text-ink-3" : ""}`}>{e.title}{e.href && <span className="ml-2 rounded-full bg-[#ffd966] px-2 py-0.5 font-mono text-[11px] font-bold">flagship</span>}</span>
                 </button>
               </li>

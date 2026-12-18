@@ -17,7 +17,7 @@ function Ticket() {
         {/* main part */}
         <div className="relative w-[72%] min-w-0 border-r-2 border-dashed border-[#d9cfb8] p-4 min-[400px]:p-6 sm:p-7">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a7a55]">Admit one · two days</p>
-          <p className="mt-3 font-epoch text-[clamp(30px,10vw,44px)] font-medium lowercase leading-none tracking-[-0.06em] sm:text-[56px]">{EPOCH.name}<span className="text-[#c98a00]">_{EPOCH.edition}</span></p>
+          <p className="mt-3 font-epoch text-[clamp(30px,10vw,44px)] font-medium leading-none tracking-[-0.06em] sm:text-[56px]">{EPOCH.name}{" "}<span className="text-[#956500]">{EPOCH.edition}</span></p>
           <p className="mt-2 text-[14px] text-[#6b5f45]">GitHub Community Club · {EPOCH.org}</p>
           <div className="mt-6 flex items-end justify-between gap-3">
             <div><p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a7a55]">Price</p><p className="font-epoch text-[30px] font-medium leading-none">{priceLabel()}</p></div>

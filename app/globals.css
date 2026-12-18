@@ -139,6 +139,28 @@ html.lenis, html.lenis body { height: auto; }
 .hero-rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
 .hero-fade { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
 
+/* The edition lifts into its gold frame as the Epoch curtain opens. */
+@keyframes epoch-edition-rise {
+  from { opacity: 0; transform: translateY(75%) scale(.95); }
+}
+@keyframes epoch-edition-glint {
+  0% { opacity: 0; transform: translateX(-120%) skewX(-22deg); }
+  30% { opacity: .65; }
+  100% { opacity: 0; transform: translateX(240%) skewX(-22deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epoch-edition__number { animation: epoch-edition-rise 640ms var(--ease-out) 640ms both; }
+  .epoch-edition::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 55%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff2bb, transparent);
+    animation: epoch-edition-glint 700ms var(--ease-out) 720ms both;
+  }
+}
+
 /* ---------- scroll reveals (components/ui/Reveal.tsx) — CSS only, no animation library ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease-reveal) var(--rd, 0s), transform .55s var(--ease-reveal) var(--rd, 0s); }
 .reveal.in { opacity: 1; transform: none; }

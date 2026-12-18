@@ -59,7 +59,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <div className="grid gap-8 md:grid-cols-[180px_1fr]">
           {/* left rail: the tag, like GitHub's releases list */}
           <aside className="flex flex-row flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-ink-2 md:flex-col md:items-start md:gap-3 md:pt-2">
-            <span className="font-semibold text-ink">{e.dateLabel ?? new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+            <span className="font-semibold text-ink">{eventDate(e, { day: "numeric", month: "short", year: "numeric" })}</span>
             <span className="inline-flex items-center gap-1.5 font-mono"><TagIcon size={16} />{eventTag(e)}</span>
             <span className="inline-flex items-center gap-1.5 font-mono text-ink-3"><span className="rotate-90 inline-block"><NodeIcon shape={e.shape} color={e.color} size={16} /></span>{commitHash(e.title + e.date)}</span>
           </aside>
@@ -81,6 +81,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             <div className="p-6 sm:p-8">
               <h2 className="text-[20px]">Release notes</h2>
               <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">{e.text}</p>
+              {e.tentative && <p className="mt-4 text-[15px] text-ink-2">We aim to confirm the date at least one week in advance whenever possible.</p>}
               {e.lumaPending && !e.href && <Upcoming date={e.date}><p className="mt-4 text-[15px] text-ink-2">We&apos;ll share registration details here once the Luma listing is updated.</p></Upcoming>}
               {!e.lumaPending && (e.luma || CLUB.lumaCalendar) && (
                 <Upcoming date={e.date}><a href={e.luma || CLUB.lumaCalendar} target="_blank" rel="noopener" className="press mr-3 mt-6 inline-flex items-center gap-2 rounded-md bg-[#1a7f37] px-5 py-3 font-display font-bold text-white">{e.luma ? "RSVP on Luma" : "See it on Luma"} ↗</a></Upcoming>

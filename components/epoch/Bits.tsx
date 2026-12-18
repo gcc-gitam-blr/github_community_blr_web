@@ -8,7 +8,7 @@ export function Coin({ size = 24 }: { size?: number }) {
 }
 
 export function Wordmark({ className = "" }: { className?: string }) {
-  return <span className={`font-epoch font-medium lowercase tracking-[-0.05em] ${className}`}>{EPOCH.name}</span>;
+  return <span className={`whitespace-nowrap font-epoch font-medium tracking-[-0.05em] ${className}`}>{EPOCH.title}</span>;
 }
 
 /* ---- primitives: quiet, soft, one accent ---- */

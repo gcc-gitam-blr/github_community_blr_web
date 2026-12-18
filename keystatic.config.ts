@@ -81,6 +81,7 @@ export default config({
             validation: { isRequired: true, pattern: { regex: /^[a-z0-9]+(-[a-z0-9]+)*$/, message: "Lower-case letters, numbers and single dashes, like git-merge-27." } } }),
           date: fields.date({ label: "Date", ...req }),
           dateLabel: fields.text({ label: "Date label", description: "Instead of the exact date while it isn't announced, like December 2026." }),
+          tentative: fields.checkbox({ label: "Tentative date", description: "Uncheck once the date is confirmed." }),
           type: fields.text({ label: "Type", description: "Workshop, Open Source, Career…", ...req }),
           text: fields.text({ label: "Description", multiline: true, ...req }),
           where: fields.text({ label: "Where", defaultValue: "GITAM Bengaluru", ...req }),

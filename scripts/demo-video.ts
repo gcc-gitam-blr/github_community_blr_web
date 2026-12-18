@@ -132,7 +132,7 @@ async function main() {
     fs.mkdirSync(OUT, { recursive: true });
     const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: W, height: H }, colorScheme: "light", recordVideo: { dir: OUT, size: { width: W, height: H } } });
     // the title card is up from the first frame, while the first page loads behind it (a fresh browser: nobody signed in)
-    const title = cardHtml(`${EPOCH.name}_${EPOCH.edition} · for attendees`, "How Epoch works.", `Your ticket, your coins and the booths, in about a minute and a half. ${EPOCH.dates}.`);
+    const title = cardHtml(`${EPOCH.title} · for attendees`, "How Epoch works.", `Your ticket, your coins and the booths, in about a minute and a half. ${EPOCH.dates}.`);
     await ctx.addInitScript({ content: `window.__name = (f) => f; if (!sessionStorage.getItem("demo:on")) { sessionStorage.setItem("demo:on", "1"); sessionStorage.setItem("demo:card", ${JSON.stringify(title)}); } (${overlay})();` }); // tsx names inner functions with a helper the page doesn't have
     const page = await ctx.newPage(); t0 = Date.now();
     lines.push({ at: 0, text: "How Epoch works. Your ticket, your coins and the booths, in about a minute and a half." });
@@ -189,7 +189,7 @@ async function main() {
     await caption(page, "The leaderboard counts what you earn, so spending never lowers your rank.");
     await rail(page, /^Board$/); await pause(1200); await point(page, page.getByText("Octo Learner").first()); await pause(3500);
 
-    await card(page, `${EPOCH.name}_${EPOCH.edition}`, "See you at Epoch.", `${EPOCH.dates} · ${EPOCH.venue}. Everything here is on one printable page: /epoch/guide. Questions? Ask any volunteer.`);
+    await card(page, EPOCH.title, "See you at Epoch.", `${EPOCH.dates} · ${EPOCH.venue}. Everything here is on one printable page: /epoch/guide. Questions? Ask any volunteer.`);
     await pause(4500);
     lines.push({ at: Date.now() - t0, text: "" });
 

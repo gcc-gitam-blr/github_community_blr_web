@@ -55,7 +55,7 @@ export function AttendeeGuide() {
     { t: "No signal?", body: <p>Your wallet still opens with your last balance, receipts and QR. It catches up when you&apos;re back online.</p> },
     { t: "Need help?", body: <p>Ask at the registration desk or any volunteer. {help}</p> },
   ];
-  return <GuidePage kicker={`${EPOCH.name}_${EPOCH.edition} · attendee guide`} title="How Epoch works." sub={`Everything you need on the day, on one page. ${EPOCH.dates}, ${EPOCH.venue}.`} sticker="welcome" other={{ href: "/epoch/guide/organisers", label: "Organiser guide" }} parts={parts} path="/epoch/guide" />;
+  return <GuidePage kicker={`${EPOCH.title} · attendee guide`} title="How Epoch works." sub={`Everything you need on the day, on one page. ${EPOCH.dates}, ${EPOCH.venue}.`} sticker="welcome" other={{ href: "/epoch/guide/organisers", label: "Organiser guide" }} parts={parts} path="/epoch/guide" />;
 }
 
 export function OrganiserGuide() {
@@ -70,5 +70,5 @@ export function OrganiserGuide() {
       ? <ul className="space-y-1">{CONTACTS.map((c) => <li key={c.name + c.phone}><b className="font-medium">{c.name}</b>{c.role ? ` · ${c.role}` : ""} · <a className="font-mono underline underline-offset-2" href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a></li>)}</ul>
       : <p>Any admin (they&apos;re listed on the Desk under Who runs what), or the registration desk. {help}</p> },
   ];
-  return <GuidePage kicker={`${EPOCH.name}_${EPOCH.edition} · organiser guide`} title="Running Epoch." sub="For volunteers and admins: check-in, cash, scanning, fixing mistakes and the kiosk." sticker="support" other={{ href: "/epoch/guide", label: "Attendee guide" }} extra={{ href: "/epoch/walkthrough.html", label: "The venue in 3D" }} parts={parts} path="/epoch/guide/organisers" />;
+  return <GuidePage kicker={`${EPOCH.title} · organiser guide`} title="Running Epoch." sub="For volunteers and admins: check-in, cash, scanning, fixing mistakes and the kiosk." sticker="support" other={{ href: "/epoch/guide", label: "Attendee guide" }} extra={{ href: "/epoch/walkthrough.html", label: "The venue in 3D" }} parts={parts} path="/epoch/guide/organisers" />;
 }

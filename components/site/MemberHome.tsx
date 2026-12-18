@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NodeIcon } from "@/components/ui/GitGraph";
 import { certTheme } from "@/lib/certificates";
-import { EVENTS, eventSlug, type ClubEvent } from "@/lib/events";
+import { EVENTS, eventDate, eventSlug, type ClubEvent } from "@/lib/events";
 
 /* The member's own corner of My club: the year as their contribution graph, the certificates they have collected
    (one design per event, so there is something to collect), and what's next. Pure: it gets the attended dates. */
@@ -44,7 +44,7 @@ export function CertWall({ attended, today }: { attended: Attended[]; today: str
             </span>
             <span className="min-w-0 flex-1 px-3.5 py-3">
               <span className={`block truncate font-semibold ${id ? "" : "text-ink-2"}`}>{e.title}</span>
-              <span className="block font-mono text-[12.5px] text-ink-3">{e.dateLabel ?? short(e.date)}</span>
+              <span className="block font-mono text-[12.5px] text-ink-3">{eventDate(e, { day: "numeric", month: "short" })}</span>
               <span className={`mt-1 block text-[13.5px] ${id ? "font-semibold text-[#116329]" : "text-ink-3"}`}>{id ? "Your certificate →" : ahead ? "Come to earn this one" : "Not collected"}</span>
             </span>
           </span>
@@ -64,7 +64,7 @@ export function NextUp({ today }: { today: string }) {
     <div className="flex flex-wrap items-center gap-4 rounded-[14px] border-2 border-ink bg-white p-5">
       <NodeIcon shape={shapeOf(e)} color={colorOf(e)} size={40} />
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-[12.5px] text-ink-3">Next up · {e.dateLabel ?? (days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`)}</p>
+        <p className="font-mono text-[12.5px] text-ink-3">Next up · {e.dateLabel || e.tentative ? eventDate(e, { day: "numeric", month: "short" }) : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</p>
         <p className="mt-0.5 truncate text-[19px] font-semibold">{e.title}</p>
       </div>
       {e.luma ? <a href={e.luma} target="_blank" rel="noopener" className="press rounded-md bg-ink px-4 py-2.5 font-display text-[15px] font-bold text-white">RSVP ↗</a>

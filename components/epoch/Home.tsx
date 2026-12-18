@@ -25,7 +25,7 @@ export function EpochHome() {
       <HappeningNow />
       <section id="dates" aria-labelledby="dates-h" className="pb-[clamp(56px,8vw,96px)]">
         <div className={`${wrap} grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]`}>
-          <div><h2 id="dates-h" className="text-[clamp(30px,4vw,48px)] font-medium leading-[1.05] tracking-[-0.04em]">{EPOCH.startsAt ? "The dates are out." : "Dates aren't tagged yet."}</h2><p className="mt-3 max-w-[44ch] text-[17px] leading-snug text-mute">{EPOCH.startsAt ? "Get your ticket now and your coins are waiting at the desk." : "Leave your email and we'll tell you the day they're announced, so you can plan around exams."}</p></div>
+          <div><h2 id="dates-h" className="text-[clamp(30px,4vw,48px)] font-medium leading-[1.05] tracking-[-0.04em]">{EPOCH.startsAt ? "The dates are out." : "Get the confirmed dates."}</h2><p className="mt-3 max-w-[48ch] text-[17px] leading-snug text-mute">{EPOCH.startsAt ? "Get your ticket now and your coins are waiting at the desk." : "Sign up to hear when both days are confirmed. We aim to announce them at least one week in advance whenever possible."}</p></div>
           <EpochInterest />
         </div>
       </section>
