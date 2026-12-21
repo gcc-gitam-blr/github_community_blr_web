@@ -4,10 +4,12 @@
       "title": "GitHub 101: Learn GitHub & Make Your First Contribution",
       "slug": "learn-github-and-make-your-first-contribution",
       "date": "2026-10-12",
+      "tentative": false,
       "type": "Workshop",
       "text": "Introduction to GitHub, repositories, commits, issues and pull requests, then your first contribution.",
       "where": "GITAM Bengaluru",
       "luma": "https://luma.com/exkd0eax",
+      "lumaPending": false,
       "shape": "diamond",
       "color": "blue",
       "recap": {
@@ -27,7 +29,7 @@
     {
       "title": "GitHub: Open Source Unlocked",
       "slug": "git-merge-26",
-      "date": "2026-12-21",
+      "date": "2026-12-28",
       "tentative": true,
       "type": "Open Source",
       "text": "Open Source Unlocked is now planned for 21 December. Learn Git, explore open source, and make beginner-friendly contributions.",
